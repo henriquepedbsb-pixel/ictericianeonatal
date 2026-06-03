@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Icterícia Neonatal — AAP 2022 / SBP 2021</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;font-size:15px;background:#eef2f7;color:#1a1a2e;min-height:100vh}
+a{color:inherit}
+
+/* HEADER */
+header{background:linear-gradient(135deg,#0d3b6e,#1a6896);color:#fff;padding:16px 20px;position:sticky;top:0;z-index:100;box-shadow:0 2px 8px rgba(0,0,0,0.25)}
+header h1{font-size:1.2rem;font-weight:700;letter-spacing:0.3px}
+header p{font-size:0.78rem;opacity:0.85;margin-top:2px}
+
+/* TABS */
+.tab-bar{display:flex;background:#fff;border-bottom:2px solid #d0dae8;position:sticky;top:64px;z-index:99;overflow-x:auto}
+.tab-btn{padding:10px 18px;border:none;background:none;cursor:pointer;font-size:0.88rem;font-weight:600;color:#5a6a82;white-space:nowrap;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all 0.2s}
+.tab-btn.active{color:#1a6896;border-bottom-color:#1a6896}
+.tab-btn:hover:not(.active){background:#f0f4f8}
+.tab-pane{display:none;padding:16px}
+.tab-pane.active{display:block}
+
+/* CARDS */
+.card{background:#fff;border-radius:10px;box-shadow:0 1px 6px rgba(0,0,0,0.09);padding:16px;margin-bottom:14px}
+.card-title{font-size:0.88rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#4a5568;margin-bottom:12px;border-bottom:1px solid #e2e8f0;padding-bottom:6px}
+
+/* BADGES */
+.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.4px}
+.badge-aap{background:#1a6896;color:#fff}
+.badge-sbp{background:#0d6e6e;color:#fff}
+.badge-active{font-size:0.8rem;padding:4px 12px}
+
+/* FORM */
+.form-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px}
+.form-group{flex:1;min-width:160px}
+.form-group label{display:block;font-size:0.82rem;font-weight:600;color:#4a5568;margin-bottom:4px}
+.form-group select,.form-group input[type=number]{width:100%;padding:8px 10px;border:1.5px solid #c8d3e0;border-radius:7px;font-size:0.92rem;background:#f8fafc;transition:border-color 0.2s}
+.form-group select:focus,.form-group input:focus{outline:none;border-color:#1a6896;background:#fff}
+.inline-group{display:flex;gap:6px}
+.inline-group input{flex:1;min-width:0}
+.inline-group select{flex:0 0 90px}
+
+/* CHECKBOXES */
+.check-section{margin-bottom:10px}
+.check-section h4{font-size:0.82rem;font-weight:700;color:#2d3748;margin-bottom:6px;padding:4px 8px;background:#f0f4f8;border-radius:5px}
+.check-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px}
+.check-item{display:flex;align-items:flex-start;gap:7px;padding:4px 6px;border-radius:5px;cursor:pointer;font-size:0.84rem;line-height:1.35}
+.check-item:hover{background:#f0f4f8}
+.check-item input[type=checkbox]{margin-top:2px;flex-shrink:0;accent-color:#1a6896;width:15px;height:15px}
+.check-item.auto-checked{color:#1a6896;font-style:italic}
+
+/* RESULT ZONES */
+.result-card{border-radius:10px;padding:14px 16px;margin-bottom:12px;border-left:5px solid transparent}
+.zone-1{background:#d4edda;border-left-color:#28a745;color:#155724}
+.zone-2{background:#fff3cd;border-left-color:#ffc107;color:#856404}
+.zone-3{background:#ffe0b2;border-left-color:#ff9800;color:#e65100}
+.zone-4{background:#f8d7da;border-left-color:#dc3545;color:#721c24}
+.zone-5{background:#b71c1c;border-left-color:#7f0000;color:#fff}
+.zone-A{background:#d4edda;border-left-color:#28a745;color:#155724}
+.zone-B{background:#f8d7da;border-left-color:#dc3545;color:#721c24}
+.zone-C{background:#b71c1c;border-left-color:#7f0000;color:#fff}
+
+.zone-title{font-size:1rem;font-weight:800;margin-bottom:6px}
+.zone-subtitle{font-size:0.85rem;opacity:0.9;margin-bottom:8px}
+.zone-actions{font-size:0.84rem;line-height:1.6}
+.zone-actions li{margin-left:16px;margin-top:2px}
+
+.threshold-bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.threshold-pill{padding:5px 12px;border-radius:20px;font-size:0.8rem;font-weight:700;background:rgba(0,0,0,0.08)}
+.threshold-pill.photo{background:#1a6896;color:#fff}
+.threshold-pill.escal{background:#ff9800;color:#fff}
+.threshold-pill.exsang{background:#b71c1c;color:#fff}
+
+.alert-box{background:rgba(0,0,0,0.08);border-radius:6px;padding:8px 10px;margin-top:8px;font-size:0.82rem;display:flex;align-items:flex-start;gap:6px}
+.alert-box.warn{background:#fff3cd;color:#856404;border:1px solid #ffc107}
+.alert-box.danger{background:#f8d7da;color:#721c24;border:1px solid #dc3545}
+.alert-box.info{background:#d1ecf1;color:#0c5460;border:1px solid #bee5eb}
+
+/* OPTIONAL FIELDS */
+.optional-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;padding-top:8px;border-top:1px dashed #c8d3e0}
+.optional-label{font-size:0.78rem;color:#718096;font-style:italic;width:100%}
+
+/* TABLES */
+.ref-table-wrap{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:0.83rem;min-width:500px}
+th{background:#1a6896;color:#fff;padding:7px 10px;text-align:center;font-weight:600}
+td{padding:6px 10px;border:1px solid #d0dae8;text-align:center}
+tr:nth-child(even) td{background:#f5f8fc}
+td.editable{cursor:pointer;transition:background 0.15s}
+td.editable:hover{background:#e8f0fe}
+td.highlight{background:#fff3cd !important;font-weight:700;outline:2px solid #ffc107}
+td.edit-active{background:#fff;padding:0}
+td.edit-active input{width:100%;border:none;outline:2px solid #1a6896;padding:5px;font-size:0.83rem;text-align:center;background:#e8f0fe}
+.restore-btn{margin-top:8px;padding:5px 12px;font-size:0.78rem;background:#e2e8f0;border:none;border-radius:5px;cursor:pointer;font-weight:600;color:#4a5568}
+.restore-btn:hover{background:#cbd5e0}
+
+/* GUIDE */
+.guide-panel{border:1px solid #d0dae8;border-radius:8px;margin-bottom:8px;overflow:hidden}
+.guide-header{padding:10px 14px;background:#f0f4f8;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:0.88rem;user-select:none}
+.guide-header:hover{background:#e2e8f0}
+.guide-header .arrow{transition:transform 0.2s;font-size:0.75rem}
+.guide-body{display:none;padding:12px 14px;font-size:0.84rem;line-height:1.65}
+.guide-body.open{display:block}
+.guide-body ul,.guide-body ol{padding-left:18px}
+.guide-body li{margin-bottom:3px}
+.guide-body table{min-width:unset}
+
+/* PRINT */
+@media print{
+  header{position:relative;top:0}
+  .tab-bar,.no-print{display:none!important}
+  .tab-pane{display:block!important}
+  .card{break-inside:avoid;box-shadow:none;border:1px solid #ccc}
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  .form-row{flex-direction:column}
+  .check-grid{grid-template-columns:1fr}
+  header h1{font-size:1rem}
+  .tab-btn{padding:8px 12px;font-size:0.8rem}
+}
+
+.divider-label{font-size:0.75rem;color:#718096;text-align:center;margin:8px 0;position:relative}
+.divider-label::before,.divider-label::after{content:'';position:absolute;top:50%;width:40%;height:1px;background:#d0dae8}
+.divider-label::before{left:0}
+.divider-label::after{right:0}
+
+.protocol-banner{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:7px;margin-bottom:12px;font-weight:700;font-size:0.9rem}
+.protocol-banner.aap{background:#e8f2fa;color:#1a6896;border:2px solid #1a6896}
+.protocol-banner.sbp{background:#e0f2f1;color:#0d6e6e;border:2px solid #0d6e6e}
+.protocol-banner.none{background:#f0f0f0;color:#888;border:2px solid #ccc}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>⚕ Icterícia Neonatal — Ferramenta de Decisão Clínica</h1>
+  <p>AAP 2022 (≥ 35 sem) &nbsp;|&nbsp; SBP 2021 (< 35 sem) &nbsp;|&nbsp; Interpolação linear automática</p>
+</header>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('calc')">🔢 Calculadora</button>
+  <button class="tab-btn" onclick="showTab('tables')">📋 Tabelas</button>
+  <button class="tab-btn" onclick="showTab('guide')">📖 Guia Rápido</button>
+</div>
+
+<!-- ===================== TAB: CALCULADORA ===================== -->
+<div id="tab-calc" class="tab-pane active">
+
+  <!-- INPUTS -->
+  <div class="card">
+    <div class="card-title">Dados do Paciente</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Idade Gestacional ao Nascer</label>
+        <select id="ig" onchange="calc()">
+          <option value="">— selecione —</option>
+          <option value="23">< 24 sem</option>
+          <option value="24">24 sem</option>
+          <option value="25">25 sem</option>
+          <option value="26">26 sem</option>
+          <option value="27">27 sem</option>
+          <option value="28">28 sem</option>
+          <option value="29">29 sem</option>
+          <option value="30">30 sem</option>
+          <option value="31">31 sem</option>
+          <option value="32">32 sem</option>
+          <option value="33">33 sem</option>
+          <option value="34">34 sem</option>
+          <option value="35">35 sem</option>
+          <option value="36">36 sem</option>
+          <option value="37">37 sem</option>
+          <option value="38">38 sem</option>
+          <option value="39">39 sem</option>
+          <option value="40">≥ 40 sem</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Idade de Vida</label>
+        <div class="inline-group">
+          <input type="number" id="age-val" min="0" step="0.5" placeholder="Ex: 36" oninput="calc()">
+          <select id="age-unit" onchange="calc()">
+            <option value="h">horas</option>
+            <option value="d">dias</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Bilirrubina Medida (mg/dL)</label>
+        <input type="number" id="bili" min="0" step="0.1" placeholder="Ex: 12.5" oninput="calc()">
+      </div>
+      <div class="form-group">
+        <label>Tipo de Medida</label>
+        <select id="bili-type" onchange="calc()">
+          <option value="TSB">TSB (sérica total)</option>
+          <option value="TcB">TcB (transcutânea)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Optional: bilirrubina direta -->
+    <div class="optional-row">
+      <div class="optional-label">Campos opcionais:</div>
+      <div class="form-group" style="flex:0 0 160px">
+        <label>Bilirrubina Direta (mg/dL)</label>
+        <input type="number" id="bd" min="0" step="0.1" placeholder="se disponível" oninput="calc()">
+      </div>
+      <div class="form-group" style="flex:0 0 160px">
+        <label>Albumina (g/dL)</label>
+        <input type="number" id="albumin" min="0" step="0.1" placeholder="se disponível" oninput="calc()">
+      </div>
+      <div class="form-group" style="flex:0 0 140px">
+        <label>Bili anterior (mg/dL)</label>
+        <input type="number" id="prev-bili" min="0" step="0.1" placeholder="" oninput="calc()">
+      </div>
+      <div class="form-group" style="flex:0 0 200px">
+        <label>Hora da medida anterior</label>
+        <div class="inline-group">
+          <input type="number" id="prev-age" min="0" step="0.5" placeholder="valor" oninput="calc()">
+          <select id="prev-unit" onchange="calc()">
+            <option value="h">horas</option>
+            <option value="d">dias</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RISK FACTORS (shown dynamically) -->
+  <div class="card" id="risk-section">
+    <div class="card-title">Fatores de Risco</div>
+    <div id="risk-content">
+      <p style="color:#718096;font-size:0.85rem">Selecione a IG e os dados do paciente para exibir os fatores de risco aplicáveis.</p>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result-area">
+    <div class="card" style="text-align:center;color:#718096;padding:24px">
+      <p>Preencha os campos acima para ver o resultado.</p>
+    </div>
+  </div>
+
+  <div class="no-print" style="margin-bottom:8px">
+    <button onclick="window.print()" style="padding:8px 16px;background:#1a6896;color:#fff;border:none;border-radius:7px;cursor:pointer;font-weight:600;font-size:0.88rem">🖨 Imprimir</button>
+  </div>
+</div>
+
+<!-- ===================== TAB: TABELAS ===================== -->
+<div id="tab-tables" class="tab-pane">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+      <div><span class="badge badge-aap">AAP 2022</span> <span style="font-weight:700;margin-left:6px">Tabela A — Fototerapia SEM fator de risco (≥ 35 sem)</span></div>
+      <button class="restore-btn" onclick="restoreTable('A')">↺ Restaurar padrão</button>
+    </div>
+    <div class="ref-table-wrap" id="tableA-wrap"></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+      <div><span class="badge badge-aap">AAP 2022</span> <span style="font-weight:700;margin-left:6px">Tabela B — Fototerapia COM fator de risco (≥ 35 sem)</span></div>
+      <button class="restore-btn" onclick="restoreTable('B')">↺ Restaurar padrão</button>
+    </div>
+    <div class="ref-table-wrap" id="tableB-wrap"></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+      <div><span class="badge badge-aap">AAP 2022</span> <span style="font-weight:700;margin-left:6px">Tabela C — Exsanguinotransfusão SEM fator de risco (≥ 35 sem)</span></div>
+      <button class="restore-btn" onclick="restoreTable('C')">↺ Restaurar padrão</button>
+    </div>
+    <div class="ref-table-wrap" id="tableC-wrap"></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+      <div><span class="badge badge-aap">AAP 2022</span> <span style="font-weight:700;margin-left:6px">Tabela D — Exsanguinotransfusão COM fator de risco (≥ 35 sem)</span></div>
+      <button class="restore-btn" onclick="restoreTable('D')">↺ Restaurar padrão</button>
+    </div>
+    <div class="ref-table-wrap" id="tableD-wrap"></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+      <div><span class="badge badge-sbp">SBP 2021</span> <span style="font-weight:700;margin-left:6px">Tabela E — Fototerapia e Exsanguinotransfusão (< 35 sem)</span></div>
+      <button class="restore-btn" onclick="restoreTable('E')">↺ Restaurar padrão</button>
+    </div>
+    <div class="ref-table-wrap" id="tableE-wrap"></div>
+  </div>
+</div>
+
+<!-- ===================== TAB: GUIA ===================== -->
+<div id="tab-guide" class="tab-pane">
+  <div id="guide-content"></div>
+</div>
+
+<div style="text-align:center;font-size:0.72rem;color:#718096;padding:16px;background:#f0f4f8;margin-top:8px;line-height:1.7">
+  AAP 2022: Kemper AR et al. <em>Pediatrics</em> 2022;150(3):e2022058859<br>
+  SBP 2021: Depto. Científico de Neonatologia. Manual de Orientação nº 10, set/2021<br>
+  <strong>⚠ Ferramenta de apoio clínico — não substitui o julgamento médico</strong>
+</div>
+
+<script>
+// ============================================================
+// DATA TABLES
+// ============================================================
+
+// AAP anchor hours: 0, 24, 48, 72, 96
+const AAP_HOURS = [0, 24, 48, 72, 96];
+
+// Table A: Phototherapy WITHOUT risk factor (≥35w)
+// rows: [≥40, 39, 38, 37, 36, 35]
+const DEFAULT_A = {
+  label: 'Fototerapia SEM fator de risco',
+  rows: ['≥ 40 sem','39 sem','38 sem','37 sem','36 sem','35 sem'],
+  igKeys: [40, 39, 38, 37, 36, 35],
+  data: [
+    [8.9, 13.3, 17.0, 19.8, 21.8],
+    [8.4, 12.8, 16.6, 19.5, 21.5],
+    [7.9, 12.3, 16.0, 18.8, 20.8],
+    [7.4, 11.7, 15.4, 18.1, 20.0],
+    [6.9, 11.2, 14.8, 17.5, 19.3],
+    [6.4, 10.6, 14.2, 16.8, 18.6],
+  ]
+};
+
+const DEFAULT_B = {
+  label: 'Fototerapia COM fator de risco',
+  rows: ['≥ 38 sem','37 sem','36 sem','35 sem'],
+  igKeys: [38, 37, 36, 35],
+  data: [
+    [6.4, 10.5, 14.0, 16.6, 18.2],
+    [5.9, 10.0, 13.5, 16.1, 17.9],
+    [5.4,  9.4, 12.8, 15.4, 17.0],
+    [4.9,  8.9, 12.2, 14.6, 16.2],
+  ]
+};
+
+const DEFAULT_C = {
+  label: 'Exsanguinotransfusão SEM fator de risco',
+  rows: ['≥ 38 sem','37 sem','36 sem','35 sem'],
+  igKeys: [38, 37, 36, 35],
+  data: [
+    [18.0, 21.4, 24.0, 25.9, 27.0],
+    [17.0, 20.3, 23.1, 25.2, 26.6],
+    [15.9, 19.1, 21.9, 24.1, 25.5],
+    [14.9, 17.9, 20.7, 22.9, 24.5],
+  ]
+};
+
+const DEFAULT_D = {
+  label: 'Exsanguinotransfusão COM fator de risco',
+  rows: ['≥ 38 sem','37 sem','36 sem','35 sem'],
+  igKeys: [38, 37, 36, 35],
+  data: [
+    [14.8, 17.7, 20.1, 22.1, 23.5],
+    [14.3, 17.2, 19.7, 21.7, 23.1],
+    [13.7, 16.6, 19.1, 20.9, 22.1],
+    [13.1, 16.1, 18.5, 20.1, 21.1],
+  ]
+};
+
+// SBP Table E: [igLabel, igKey_low, igKey_high, photo_low, photo_high, est_low, est_high]
+const DEFAULT_E_ROWS = [
+  {label:'< 28 sem',       low:0,  high:27, photoL:5,  photoH:6,  estL:11, estH:14},
+  {label:'28 – 29⁶/⁷ sem', low:28, high:29, photoL:6,  photoH:8,  estL:12, estH:14},
+  {label:'30 – 31⁶/⁷ sem', low:30, high:31, photoL:8,  photoH:10, estL:13, estH:16},
+  {label:'32 – 33⁶/⁷ sem', low:32, high:33, photoL:10, photoH:12, estL:15, estH:18},
+  {label:'34 – 34⁶/⁷ sem', low:34, high:34, photoL:10, photoH:12, estL:17, estH:19},
+];
+
+// Working copies (editable)
+let tableData = {
+  A: JSON.parse(JSON.stringify(DEFAULT_A)),
+  B: JSON.parse(JSON.stringify(DEFAULT_B)),
+  C: JSON.parse(JSON.stringify(DEFAULT_C)),
+  D: JSON.parse(JSON.stringify(DEFAULT_D)),
+  E: JSON.parse(JSON.stringify(DEFAULT_E_ROWS))
+};
+
+// ============================================================
+// INTERPOLATION
+// ============================================================
+function interpolate(hours, tableKey, igWeeks) {
+  const tbl = tableData[tableKey];
+  // find row for this IG
+  let rowIdx = -1;
+  for (let i = 0; i < tbl.igKeys.length; i++) {
+    if (igWeeks >= tbl.igKeys[i]) { rowIdx = i; break; }
+  }
+  if (rowIdx === -1) rowIdx = tbl.igKeys.length - 1;
+  const row = tbl.data[rowIdx];
+  const h = Math.max(0, hours);
+  if (h >= 96) return row[4];
+  for (let i = 0; i < AAP_HOURS.length - 1; i++) {
+    if (h >= AAP_HOURS[i] && h < AAP_HOURS[i+1]) {
+      const frac = (h - AAP_HOURS[i]) / (AAP_HOURS[i+1] - AAP_HOURS[i]);
+      return row[i] + frac * (row[i+1] - row[i]);
+    }
+  }
+  return row[0];
+}
+
+// ============================================================
+// SBP THRESHOLD LOOKUP
+// ============================================================
+function getSBPRow(igWeeks) {
+  const rows = tableData.E;
+  for (let r of rows) {
+    if (igWeeks >= r.low && igWeeks <= r.high) return r;
+  }
+  return rows[rows.length - 1];
+}
+
+// ============================================================
+// MAIN CALC
+// ============================================================
+let _lastIG = null;
+
+function calc() {
+  const igSel = document.getElementById('ig').value;
+  const ageVal = parseFloat(document.getElementById('age-val').value);
+  const ageUnit = document.getElementById('age-unit').value;
+  const biliVal = parseFloat(document.getElementById('bili').value);
+  const biliType = document.getElementById('bili-type').value;
+  const bdVal = parseFloat(document.getElementById('bd').value);
+  const albVal = parseFloat(document.getElementById('albumin').value);
+  const prevBili = parseFloat(document.getElementById('prev-bili').value);
+  const prevAgeVal = parseFloat(document.getElementById('prev-age').value);
+  const prevAgeUnit = document.getElementById('prev-unit').value;
+
+  if (!igSel) return;
+  const ig = parseInt(igSel);
+
+  // Only rebuild risk checkboxes when IG changes (avoids destroying checked state)
+  if (ig !== _lastIG) {
+    _lastIG = ig;
+    updateRiskSection(ig);
+  }
+
+  if (isNaN(ageVal) || isNaN(biliVal)) {
+    document.getElementById('result-area').innerHTML = '<div class="card" style="text-align:center;color:#718096;padding:24px"><p>Preencha a idade de vida e a bilirrubina para ver o resultado.</p></div>';
+    return;
+  }
+
+  const ageH = ageUnit === 'd' ? ageVal * 24 : ageVal;
+
+  // Rise rate
+  let riseRate = null;
+  if (!isNaN(prevBili) && !isNaN(prevAgeVal)) {
+    const prevH = prevAgeUnit === 'd' ? prevAgeVal * 24 : prevAgeVal;
+    const dt = ageH - prevH;
+    if (dt > 0) riseRate = (biliVal - prevBili) / dt;
+  }
+
+  if (ig < 35) {
+    renderSBP(ig, ageH, biliVal, biliType, bdVal, albVal, riseRate);
+  } else {
+    renderAAP(ig, ageH, biliVal, biliType, bdVal, albVal, riseRate);
+  }
+}
+
+// ============================================================
+// RISK SECTION
+// ============================================================
+function updateRiskSection(ig) {
+  const el = document.getElementById('risk-content');
+  if (!ig) { el.innerHTML = '<p style="color:#718096;font-size:0.85rem">Selecione a IG.</p>'; return; }
+
+  if (ig >= 35) {
+    el.innerHTML = `
+    <div class="check-section">
+      <h4><span class="badge badge-aap">AAP 2022</span> &nbsp;Fatores de risco para hiperbilirrubinemia</h4>
+      <div class="check-grid">
+        ${checkItem('r_ig_low','IG < 40 sem (risco aumenta a cada semana abaixo de 40)',ig<40,'r')}
+        ${checkItem('r_24h','Icterícia nas primeiras 24h',false,'r')}
+        ${checkItem('r_near','TcB/TSB pré-alta próximo ao limiar de fototerapia',false,'r')}
+        ${checkItem('r_hemol1','Hemólise conhecida ou suspeita',false,'r')}
+        ${checkItem('r_prev_photo','Fototerapia antes da alta',false,'r')}
+        ${checkItem('r_family','Irmão/pai com necessidade de fototerapia ou exsanguinotransfusão',false,'r')}
+        ${checkItem('r_g6pd','História familiar/ancestralidade sugestiva de distúrbios eritrocitários (G6PD)',false,'r')}
+        ${checkItem('r_bf','Aleitamento materno exclusivo com ingestão subótima',false,'r')}
+        ${checkItem('r_cephal','Hematoma de couro cabeludo/equimoses significativas',false,'r')}
+        ${checkItem('r_down','Síndrome de Down',false,'r')}
+        ${checkItem('r_dm','Macrossomia em filho de mãe diabética',false,'r')}
+      </div>
+    </div>
+    <div class="check-section" style="margin-top:10px">
+      <h4><span class="badge badge-aap">AAP 2022</span> &nbsp;Fatores de risco de neurotoxicidade <em>(ativam curvas com fator de risco)</em></h4>
+      <div class="check-grid">
+        ${checkItem('n_ig38','IG < 38 semanas',ig<38,'n')}
+        ${checkItem('n_alb','Albumina < 3,0 g/dL',false,'n')}
+        ${checkItem('n_hemol','Doença hemolítica imune (TCD+), G6PD, ou outra hemólise',false,'n')}
+        ${checkItem('n_sepse','Sepse',false,'n')}
+        ${checkItem('n_instab','Instabilidade clínica significativa nas últimas 24h',false,'n')}
+      </div>
+    </div>`;
+  } else {
+    el.innerHTML = `
+    <div class="check-section">
+      <h4><span class="badge badge-sbp">SBP 2021</span> &nbsp;Fatores de risco de neurotoxicidade para prematuros <em>(usar valores inferiores da faixa)</em></h4>
+      <div class="check-grid">
+        ${checkItem('s_pn1000','Peso ao nascer < 1000 g',false,'s')}
+        ${checkItem('s_apgar','Apgar < 3 no 5º minuto',false,'s')}
+        ${checkItem('s_pao2','PaO₂ < 40 mmHg por > 2h',false,'s')}
+        ${checkItem('s_ph','pH < 7,15 por > 1h',false,'s')}
+        ${checkItem('s_temp','Temperatura corpórea < 35°C por > 4h',false,'s')}
+        ${checkItem('s_alb','Albumina sérica < 2,5 g/dL',false,'s')}
+        ${checkItem('s_sepse','Sepse',false,'s')}
+        ${checkItem('s_hemol','Rápida ascensão de BT sugerindo hemólise',false,'s')}
+        ${checkItem('s_instab','Deterioração clínica (apneia/bradicardia, hipotensão com vasoativos nas últimas 24h)',false,'s')}
+      </div>
+    </div>`;
+  }
+  // re-attach listeners
+  el.querySelectorAll('input[type=checkbox]').forEach(cb => cb.addEventListener('change', calc));
+}
+
+function checkItem(id, label, autoChecked, group) {
+  return `<label class="check-item${autoChecked?' auto-checked':''}">
+    <input type="checkbox" id="${id}" ${autoChecked?'checked':''} data-group="${group}">
+    <span>${label}${autoChecked?' <em>(automático)</em>':''}</span>
+  </label>`;
+}
+
+function getChecked(id) {
+  const el = document.getElementById(id);
+  return el ? el.checked : false;
+}
+
+function hasNeuroRisk() {
+  return getChecked('n_ig38')||getChecked('n_alb')||getChecked('n_hemol')||getChecked('n_sepse')||getChecked('n_instab');
+}
+
+function hasSBPNeuroRisk() {
+  return getChecked('s_pn1000')||getChecked('s_apgar')||getChecked('s_pao2')||getChecked('s_ph')||
+         getChecked('s_temp')||getChecked('s_alb')||getChecked('s_sepse')||getChecked('s_hemol')||getChecked('s_instab');
+}
+
+// ============================================================
+// AAP RENDER
+// ============================================================
+function renderAAP(ig, hours, bili, biliType, bd, alb, riseRate) {
+  const neuro = hasNeuroRisk();
+  const photoTbl = neuro ? 'B' : 'A';
+  const exsangTbl = neuro ? 'D' : 'C';
+
+  const photoThresh = interpolate(hours, photoTbl, ig);
+  const exsangThresh = interpolate(hours, exsangTbl, ig);
+  const escalThresh = exsangThresh - 2.0;
+  const diff = bili - photoThresh;
+
+  // Bilirubin/albumin ratio
+  let baRatio = null, baAlarm = false, baLimit = null;
+  if (!isNaN(alb) && alb > 0) {
+    baRatio = bili / alb;
+    if (ig >= 40 && !neuro) { baLimit = 8.0; }
+    else if (ig >= 38 && neuro) { baLimit = 7.2; }
+    else if (ig >= 35 && ig <= 37 && !neuro) { baLimit = 7.2; }
+    else { baLimit = 6.8; }
+    baAlarm = baRatio >= baLimit;
+  }
+
+  let html = `<div class="protocol-banner aap"><span class="badge badge-aap badge-active">AAP 2022</span> Protocolo para RN ≥ 35 semanas</div>`;
+
+  // Thresholds
+  html += `<div class="card"><div class="card-title">Limiares Calculados (IG ${ig} sem, ${hours.toFixed(1)}h de vida ${neuro?'<em>— com fator de risco</em>':''})</div>
+  <div class="threshold-bar">
+    <span class="threshold-pill photo">Fototerapia: ${photoThresh.toFixed(1)} mg/dL</span>
+    <span class="threshold-pill escal">Escalonamento: ${escalThresh.toFixed(1)} mg/dL</span>
+    <span class="threshold-pill exsang">Exsanguinotransfusão: ${exsangThresh.toFixed(1)} mg/dL</span>
+  </div>
+  <div style="font-size:0.8rem;color:#555;margin-top:4px">Bili atual (${biliType}): <strong>${bili.toFixed(1)} mg/dL</strong> &nbsp;|&nbsp; Diferença ao limiar de fototerapia: <strong>${diff>=0?'+':''}${diff.toFixed(1)} mg/dL</strong></div>`;
+
+  // Alerts
+  let alertsHTML = '';
+  if (biliType === 'TcB' && (bili >= 15 || Math.abs(diff) <= 3)) {
+    alertsHTML += `<div class="alert-box warn">⚠ TcB ≥ 15 mg/dL ou dentro de 3 mg/dL do limiar → Obrigatório confirmar com TSB (AAP KAS 6)</div>`;
+  }
+  if (!isNaN(bd) && bd > 0) {
+    if (bd > 1) alertsHTML += `<div class="alert-box danger">🔴 Bilirrubina direta > 1 mg/dL → Investigar hiperbilirrubinemia conjugada</div>`;
+    if (bd > bili * 0.5) alertsHTML += `<div class="alert-box danger">🔴 BD > 50% do TSB → Consultar especialista — possível colestase</div>`;
+  }
+  if (hours < 24 && bili >= photoThresh) {
+    alertsHTML += `<div class="alert-box danger">🔴 TSB ≥ limiar com < 24h → Provável processo hemolítico</div>`;
+  }
+  if (riseRate !== null) {
+    if (hours <= 24 && riseRate >= 0.3) alertsHTML += `<div class="alert-box danger">🔴 Ascensão ≥ 0,3 mg/dL/h nas primeiras 24h → Alerta hemólise — solicitar TCD</div>`;
+    else if (hours > 24 && riseRate >= 0.2) alertsHTML += `<div class="alert-box warn">⚠ Ascensão ≥ 0,2 mg/dL/h após 24h → Alerta hemólise — solicitar TCD</div>`;
+    if (riseRate > 0) alertsHTML += `<div class="alert-box info">📈 Velocidade de ascensão: ${riseRate.toFixed(2)} mg/dL/h</div>`;
+  }
+  if (baRatio !== null) {
+    const baColor = baAlarm ? 'danger' : 'info';
+    alertsHTML += `<div class="alert-box ${baColor}">${baAlarm?'🔴':'ℹ'} Razão B/A: ${baRatio.toFixed(2)} (limite: ${baLimit}) ${baAlarm?'— ACIMA DO LIMITE':'— dentro do limite'}</div>`;
+  }
+  html += alertsHTML + '</div>';
+
+  // Zone
+  html += '<div id="zone-box">';
+  if (bili >= exsangThresh || (baAlarm && bili >= escalThresh)) {
+    html += zoneBox('5','ZONA DE ESCALONAMENTO DE CUIDADOS — EXSANGUINOTRANSFUSÃO',
+      `TSB ≥ limiar de exsanguinotransfusão (${exsangThresh.toFixed(1)} mg/dL)`,
+      [`<strong>⚠ EMERGÊNCIA MÉDICA</strong>`,
+       `STAT: bilirrubina total + direta, hemograma, albumina, eletrólitos, tipo sanguíneo e prova cruzada`,
+       `Notificar banco de sangue imediatamente`,
+       `Fototerapia intensiva dupla face (LED azul ≥ 30 mW/cm²/nm) + hidratação IV + VO`,
+       `Consultar neonatologista — transferência urgente a UTIN com capacidade de exsanguinotransfusão`,
+       `Se DAT positivo: IVIG 0,5–1 g/kg EV em 2h (pode repetir em 12h)`,
+       `Medir TSB a cada 2 horas`,
+       `Se sinais de encefalopatia bilirrubínica aguda (hipertonia, arqueamento, opistótono, choro agudo, apneia) → exsanguinotransfusão IMEDIATA independente do nível (KAS 22)`]);
+  } else if (bili >= escalThresh) {
+    html += zoneBox('5','ZONA DE ESCALONAMENTO DE CUIDADOS',
+      `TSB ≥ limiar de escalonamento (exsanguino − 2,0 mg/dL = ${escalThresh.toFixed(1)} mg/dL)`,
+      [`<strong>⚠ RISCO IMINENTE — Preparar para exsanguinotransfusão</strong>`,
+       `STAT: bilirrubina total + direta, hemograma, albumina, eletrólitos, tipo sanguíneo e prova cruzada`,
+       `Notificar banco de sangue`,
+       `Fototerapia intensiva dupla face`,
+       `Consultar neonatologista — considerar transferência urgente`,
+       `Se DAT positivo: considerar IVIG 0,5–1 g/kg EV em 2h`,
+       `Medir TSB a cada 2 horas`,
+       `Se TSB ≥ ${exsangThresh.toFixed(1)} mg/dL → exsanguinotransfusão urgente`]);
+  } else if (diff >= 0) {
+    html += zoneBox('4','ACIMA DO LIMIAR — FOTOTERAPIA INDICADA',
+      `TSB/TcB ≥ limiar de fototerapia (${photoThresh.toFixed(1)} mg/dL)`,
+      [`Iniciar <strong>fototerapia intensiva</strong> (LED azul, ≥ 30 mW/cm²/nm, ~475 nm, dupla face)`,
+       biliType==='TcB'?`Confirmar com TSB antes de iniciar`:'',
+       `Medir TSB em < 12h após início`,
+       `Avaliar hemograma/hematócrito`,
+       `Se mãe grupo O ou Rh−, ou anticorpos positivos: solicitar TCD`,
+       `Se causa desconhecida com TSB subindo apesar de fototerapia: medir G6PD`,
+       `Considerar suplementação com leite materno ordenhado/fórmula se aleitamento subótimo`,
+       `TcB em pele exposta à fototerapia não é confiável`].filter(x=>x));
+  } else if (diff >= -1.9) {
+    const sub = hours < 24 ?
+      `< 24h de vida: atrasar alta, considerar fototerapia, TSB em 4–8h` :
+      `≥ 24h: TSB em 4–24h; opções: atrasar alta / fototerapia domiciliar / alta com seguimento próximo`;
+    html += zoneBox('3','ZONA DE ATENÇÃO — DECISÃO DE ALTA / FOTOTERAPIA',
+      `TSB/TcB entre 0,1 e 1,9 mg/dL abaixo do limiar`,
+      [sub,
+       biliType==='TcB'?`⚠ Confirmar com TSB se TcB ≥ 15 mg/dL ou dentro de 3 mg/dL do limiar`:''].filter(x=>x));
+  } else if (diff >= -3.4) {
+    html += zoneBox('3','ZONA DE ATENÇÃO — MONITORAMENTO PRÓXIMO',
+      `TSB/TcB entre 2,0 e 3,4 mg/dL abaixo do limiar`,
+      [`Repetir TSB ou TcB em 4–24h (independente da idade)`,
+       biliType==='TcB'?`⚠ Confirmar com TSB se TcB ≥ 15 mg/dL ou dentro de 3 mg/dL do limiar`:''].filter(x=>x));
+  } else if (diff >= -6.9) {
+    const interval = diff >= -5.4 ? '1–2 dias' : '2 dias';
+    html += zoneBox('2','PRÓXIMO AO LIMIAR — ACOMPANHAMENTO INTENSIFICADO',
+      `TSB/TcB entre 3,5 e 6,9 mg/dL abaixo do limiar`,
+      [`Repetir TcB/TSB em ${interval}`,
+       `Monitoramento clínico reforçado`]);
+  } else {
+    html += zoneBox('1','ABAIXO DO LIMIAR — MONITORAMENTO PADRÃO',
+      `TSB/TcB ≥ 7,0 mg/dL abaixo do limiar de fototerapia`,
+      [`Monitoramento clínico rotineiro`,
+       `Seguimento conforme Fig. 7 AAP 2022`]);
+  }
+  html += '</div>';
+
+  document.getElementById('result-area').innerHTML = html;
+}
+
+// ============================================================
+// SBP RENDER
+// ============================================================
+function renderSBP(ig, hours, bili, biliType, bd, alb, riseRate) {
+  const neuroRisk = hasSBPNeuroRisk();
+  const row = getSBPRow(ig);
+  const photoThresh = neuroRisk ? row.photoL : row.photoH;
+  const estThresh = neuroRisk ? row.estL : row.estH;
+  const isProphy = ig <= 26;
+
+  let html = `<div class="protocol-banner sbp"><span class="badge badge-sbp badge-active">SBP 2021</span> Protocolo para RN < 35 semanas (IG ${ig} sem)</div>`;
+
+  html += `<div class="card"><div class="card-title">Limiares Calculados — ${row.label||'faixa correspondente'} ${neuroRisk?'<em>(valores inferiores — fator de risco presente)</em>':''}</div>
+  <div class="threshold-bar">
+    <span class="threshold-pill photo">Fototerapia: ${row.photoL}–${row.photoH} mg/dL ${neuroRisk?'→ usar '+row.photoL:''}</span>
+    <span class="threshold-pill exsang">Exsanguinotransfusão: ${row.estL}–${row.estH} mg/dL ${neuroRisk?'→ usar '+row.estL:''}</span>
+  </div>
+  <div style="font-size:0.8rem;color:#555;margin-top:4px">Bili atual (${biliType}): <strong>${bili.toFixed(1)} mg/dL</strong></div>`;
+
+  let alertsHTML = '';
+  if (!isNaN(bd) && bd > 0) {
+    if (bd > 1) alertsHTML += `<div class="alert-box danger">🔴 Bilirrubina direta > 1 mg/dL → Investigar hiperbilirrubinemia conjugada</div>`;
+    if (bd > bili * 0.5) alertsHTML += `<div class="alert-box danger">🔴 BD > 50% do TSB → Consultar especialista — possível colestase</div>`;
+  }
+  if (isProphy) {
+    alertsHTML += `<div class="alert-box warn">⚠ IG ≤ 26 sem / Peso ≤ 1000g: considerar fototerapia profilática nas primeiras 12h (irradiância padrão 8–10 μW/cm²/nm). NÃO usar alta irradiância em instabilidade clínica.</div>`;
+  }
+  if (riseRate !== null && riseRate > 0) {
+    alertsHTML += `<div class="alert-box info">📈 Velocidade de ascensão: ${riseRate.toFixed(2)} mg/dL/h</div>`;
+    if (riseRate >= 0.3) alertsHTML += `<div class="alert-box danger">🔴 Ascensão rápida → alerta de hemólise — solicitar TCD</div>`;
+  }
+  if (neuroRisk) alertsHTML += `<div class="alert-box warn">⚠ Fator(es) de risco de neurotoxicidade presente(s) — usar valores <strong>inferiores</strong> da faixa</div>`;
+  html += alertsHTML + '</div><div id="zone-box">';
+
+  if (bili >= estThresh) {
+    html += zoneBox('C','LIMIAR DE EXSANGUINOTRANSFUSÃO ATINGIDO',
+      `BT ≥ ${estThresh} mg/dL (limiar EST${neuroRisk?' — valor inferior':''})`,
+      [`<strong>Exsanguinotransfusão indicada</strong>`,
+       `Se doença hemolítica imune: IVIG 0,5–1,0 g/kg EV em 2h se BT se aproximar 2–3 mg/dL do limiar`,
+       `EST imediata se sinais de encefalopatia bilirrubínica`,
+       `Determinar BT a cada 6–8h; EST se elevação ≥ 0,5–1,0 mg/dL/h nas primeiras 36h`,
+       `Se incompatibilidade Rh grave ao nascimento: EST se BT > 4 mg/dL e/ou Hb < 12 g/dL em sangue de cordão`]);
+  } else if (bili >= photoThresh) {
+    html += zoneBox('B','FOTOTERAPIA INDICADA',
+      `BT ≥ ${photoThresh} mg/dL (limiar fototerapia${neuroRisk?' — valor inferior':''})`,
+      [`Iniciar fototerapia (irradiância padrão 8–10 μW/cm²/nm)`,
+       `Se BT próxima à EST: aumentar superfície corporal + irradiância ≥ 30 μW/cm²/nm`,
+       isProphy?`RN ≤ 1000g ou IG ≤ 26 sem: NÃO usar fototerapia intensiva em instabilidade clínica`:'',
+       `Suspender quando BT cair 2 mg/dL abaixo do limiar de indicação para a IG corrigida`,
+       neuroRisk?`Fator de risco presente: usar valor inferior da faixa como limiar de decisão`:''].filter(x=>x));
+  } else {
+    html += zoneBox('A','ABAIXO DO LIMIAR DE FOTOTERAPIA',
+      `BT < ${photoThresh} mg/dL`,
+      [`Monitorar BT a cada 24h`,
+       `Primeira dosagem: entre 24–36h de vida`,
+       `Repetir até estabilidade dos níveis`,
+       isProphy?`Considerar fototerapia profilática nas primeiras 12h (IG ≤ 26 sem)`:''
+      ].filter(x=>x));
+  }
+
+  html += '</div>';
+  document.getElementById('result-area').innerHTML = html;
+}
+
+// ============================================================
+// ZONE BOX BUILDER
+// ============================================================
+function zoneBox(zone, title, subtitle, actions) {
+  const validActions = actions.filter(a=>a);
+  return `<div class="result-card zone-${zone}">
+    <div class="zone-title">ZONA ${zone} — ${title}</div>
+    <div class="zone-subtitle">${subtitle}</div>
+    <ul class="zone-actions">${validActions.map(a=>`<li>${a}</li>`).join('')}</ul>
+  </div>`;
+}
+
+// ============================================================
+// TABLES RENDER
+// ============================================================
+function renderTable(key) {
+  if (key === 'E') { renderTableE(); return; }
+  const tbl = tableData[key];
+  const cols = ['Hora 0 (0h)', '24h', '48h', '72h', '≥ 96h'];
+  let html = `<table><thead><tr><th>IG</th>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>`;
+  tbl.data.forEach((row, ri) => {
+    html += `<tr><td><strong>${tbl.rows[ri]}</strong></td>`;
+    row.forEach((val, ci) => {
+      html += `<td class="editable" ondblclick="startEdit(this,'${key}',${ri},${ci})">${val.toFixed(1)}</td>`;
+    });
+    html += '</tr>';
+  });
+  html += '</tbody></table>';
+  document.getElementById(`table${key}-wrap`).innerHTML = html;
+  highlightTable(key);
+}
+
+function renderTableE() {
+  let html = `<table><thead><tr><th>IG corrigida</th><th>Fototerapia — faixa (mg/dL)</th><th>EST — faixa (mg/dL)</th></tr></thead><tbody>`;
+  tableData.E.forEach((row, ri) => {
+    html += `<tr>
+      <td><strong>${row.label}</strong></td>
+      <td><span class="editable" ondblclick="startEditE(this,${ri},'photoL')">${row.photoL}</span> – <span class="editable" ondblclick="startEditE(this,${ri},'photoH')">${row.photoH}</span></td>
+      <td><span class="editable" ondblclick="startEditE(this,${ri},'estL')">${row.estL}</span> – <span class="editable" ondblclick="startEditE(this,${ri},'estH')">${row.estH}</span></td>
+    </tr>`;
+  });
+  html += '</tbody></table>';
+  document.getElementById('tableE-wrap').innerHTML = html;
+}
+
+function startEdit(td, key, ri, ci) {
+  const old = tableData[key].data[ri][ci].toFixed(1);
+  td.classList.add('edit-active');
+  td.innerHTML = `<input type="number" step="0.1" value="${old}" onblur="finishEdit(this,'${key}',${ri},${ci})" onkeydown="if(event.key==='Enter')this.blur()">`;
+  td.querySelector('input').focus();
+}
+
+function finishEdit(inp, key, ri, ci) {
+  const val = parseFloat(inp.value);
+  if (!isNaN(val)) tableData[key].data[ri][ci] = val;
+  renderTable(key);
+  calc();
+}
+
+function startEditE(span, ri, field) {
+  const old = tableData.E[ri][field];
+  const inp = document.createElement('input');
+  inp.type = 'number'; inp.step = '0.5'; inp.value = old; inp.style = 'width:50px;border:2px solid #1a6896;border-radius:4px;padding:2px;font-size:0.83rem';
+  span.parentNode.replaceChild(inp, span);
+  inp.focus();
+  inp.addEventListener('blur', () => {
+    const val = parseFloat(inp.value);
+    if (!isNaN(val)) tableData.E[ri][field] = val;
+    renderTableE();
+    calc();
+  });
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); });
+}
+
+function highlightTable(key) {
+  const ig = parseInt(document.getElementById('ig').value);
+  const ageVal = parseFloat(document.getElementById('age-val').value);
+  const ageUnit = document.getElementById('age-unit').value;
+  if (!ig || isNaN(ageVal)) return;
+  const hours = ageUnit === 'd' ? ageVal * 24 : ageVal;
+  const tbl = tableData[key];
+  let rowIdx = -1;
+  for (let i = 0; i < tbl.igKeys.length; i++) {
+    if (ig >= tbl.igKeys[i]) { rowIdx = i; break; }
+  }
+  if (rowIdx === -1) return;
+  const colIdx = hours >= 96 ? 4 : Math.min(Math.floor(hours / 24), 4);
+  const wrap = document.getElementById(`table${key}-wrap`);
+  if (!wrap) return;
+  const rows = wrap.querySelectorAll('tbody tr');
+  if (rows[rowIdx]) {
+    const cells = rows[rowIdx].querySelectorAll('td');
+    if (cells[colIdx + 1]) cells[colIdx + 1].classList.add('highlight');
+  }
+}
+
+function restoreTable(key) {
+  if (key === 'A') tableData.A = JSON.parse(JSON.stringify(DEFAULT_A));
+  else if (key === 'B') tableData.B = JSON.parse(JSON.stringify(DEFAULT_B));
+  else if (key === 'C') tableData.C = JSON.parse(JSON.stringify(DEFAULT_C));
+  else if (key === 'D') tableData.D = JSON.parse(JSON.stringify(DEFAULT_D));
+  else if (key === 'E') tableData.E = JSON.parse(JSON.stringify(DEFAULT_E_ROWS));
+  renderTable(key);
+  calc();
+}
+
+// ============================================================
+// GUIDE
+// ============================================================
+const guideItems = [
+  {
+    title: '1. Fatores de risco para hiperbilirrubinemia',
+    body: `<p><span class="badge badge-aap">AAP 2022</span> <strong>RN ≥ 35 sem (Tabela 1):</strong></p>
+<ul>
+<li>IG menor (risco aumenta a cada semana abaixo de 40)</li>
+<li>Icterícia nas primeiras 24h</li>
+<li>TcB/TSB pré-alta próximo ao limiar de fototerapia</li>
+<li>Hemólise conhecida ou suspeita</li>
+<li>Fototerapia antes da alta</li>
+<li>Irmão/pai com necessidade de fototerapia ou exsanguinotransfusão</li>
+<li>História familiar ou ancestralidade sugestiva de distúrbios eritrocitários (G6PD)</li>
+<li>Aleitamento materno exclusivo com ingestão subótima</li>
+<li>Hematoma de couro cabeludo / equimoses significativas</li>
+<li>Síndrome de Down</li>
+<li>Macrossomia em filho de mãe diabética</li>
+</ul>
+<p style="margin-top:8px"><span class="badge badge-sbp">SBP 2021</span> <strong>RN &lt; 35 sem (Tabela 2):</strong> prematuridade per se é o principal fator — IG corrigida é o determinante da faixa.</p>`
+  },
+  {
+    title: '2. Fatores de risco de neurotoxicidade',
+    body: `<p><span class="badge badge-aap">AAP 2022</span> <strong>≥ 35 sem (Tabela 2) — ativam curvas "com fator de risco":</strong></p>
+<ul>
+<li>IG &lt; 38 semanas</li><li>Albumina &lt; 3,0 g/dL</li><li>Doença hemolítica imune (TCD+), G6PD, ou outra hemólise</li><li>Sepse</li><li>Instabilidade clínica significativa nas últimas 24h</li>
+</ul>
+<p style="margin-top:8px"><span class="badge badge-sbp">SBP 2021</span> <strong>&lt; 35 sem (Tabela 3) — ativam uso dos valores inferiores da faixa:</strong></p>
+<ul>
+<li>Peso ao nascer &lt; 1000g</li><li>Apgar &lt; 3 no 5º minuto</li><li>PaO₂ &lt; 40 mmHg por > 2h</li><li>pH &lt; 7,15 por > 1h</li><li>Temperatura corpórea &lt; 35°C por > 4h</li><li>Albumina sérica &lt; 2,5 g/dL</li><li>Sepse</li><li>Rápida ascensão de BT sugerindo hemólise</li><li>Deterioração clínica nas últimas 24h</li>
+</ul>`
+  },
+  {
+    title: '3. Etiologia da hiperbilirrubinemia indireta',
+    body: `<span class="badge badge-sbp">SBP 2021</span> <strong>Tabela 4</strong>
+<table style="margin-top:8px"><thead><tr><th>Mecanismo</th><th>Causas</th></tr></thead><tbody>
+<tr><td>Sobrecarga ao hepatócito</td><td>Incompatibilidade ABO/Rh, G6PD, esferocitose, eliptocitose, cefalohematoma, policitemia, transfusão feto-fetal, enteral com hemoglobina</td></tr>
+<tr><td>Deficiência de conjugação</td><td>Imaturidade (prematuridade), Síndrome de Gilbert, Síndrome de Crigler-Najjar, hipotireoidismo, leite materno, hipoglicemia, hipóxia</td></tr>
+</tbody></table>`
+  },
+  {
+    title: '4. Exames laboratoriais na investigação',
+    body: `<span class="badge badge-sbp">SBP 2021</span> <strong>Tabela 5</strong>
+<table style="margin-top:8px"><thead><tr><th>Exame</th><th>Indicação</th></tr></thead><tbody>
+<tr><td>Tipagem sanguínea + TCD</td><td>Mãe O ou Rh−, ou TSB subindo apesar de fototerapia</td></tr>
+<tr><td>Hemograma + reticulócitos</td><td>Suspeita de hemólise ou anemia</td></tr>
+<tr><td>G6PD</td><td>Icterícia grave sem causa identificada</td></tr>
+<tr><td>TSH / T4L</td><td>Icterícia prolongada > 14 dias</td></tr>
+<tr><td>Bilirrubina fracionada</td><td>Sempre; BD > 1 mg/dL → investigar colestase</td></tr>
+<tr><td>Albumina</td><td>Sempre que TSB próxima ao limiar</td></tr>
+<tr><td>Esfregaço de sangue periférico</td><td>Suspeita de defeto eritrocitário (esferocitose, eliptocitose)</td></tr>
+</tbody></table>`
+  },
+  {
+    title: '5. Algoritmo de escalonamento de cuidados (AAP 2022 Fig. 4)',
+    body: `<span class="badge badge-aap">AAP 2022</span>
+<ol style="margin-top:8px">
+<li>TSB ≥ limiar de escalonamento (exsanguino − 2 mg/dL): <strong>iniciar avaliação urgente</strong></li>
+<li>STAT: bilirrubina total + direta, hemograma, albumina, tipo sanguíneo, prova cruzada</li>
+<li>Notificar banco de sangue</li>
+<li>Fototerapia intensiva dupla face imediatamente</li>
+<li>Hidratação EV + VO</li>
+<li>Consultar neonatologista — considerar transferência</li>
+<li>Se DAT positivo → IVIG 0,5–1 g/kg em 2h</li>
+<li>TSB a cada 2h</li>
+<li>Se TSB ≥ limiar de exsanguinotransfusão → EST urgente</li>
+<li>Se encefalopatia bilirrubínica aguda → EST imediata (KAS 22)</li>
+</ol>`
+  },
+  {
+    title: '6. Seguimento pós-alta (AAP 2022 Fig. 7)',
+    body: `<span class="badge badge-aap">AAP 2022</span>
+<table style="margin-top:8px"><thead><tr><th>Diferença TSB × limiar (na alta)</th><th>Consulta de retorno</th></tr></thead><tbody>
+<tr><td>&gt; 3,5 mg/dL abaixo</td><td>Rotina (conforme protocolo do serviço)</td></tr>
+<tr><td>2,0–3,5 mg/dL abaixo</td><td>Em 2 dias</td></tr>
+<tr><td>0,1–1,9 mg/dL abaixo</td><td>Em 1–2 dias; verificar TcB/TSB no retorno</td></tr>
+<tr><td>Acima do limiar (alta domiciliar)</td><td>Fototerapia domiciliar + retorno em 24h</td></tr>
+</tbody></table>`
+  },
+  {
+    title: '7. Indicações de fototerapia domiciliar (AAP 2022 KAS 11)',
+    body: `<span class="badge badge-aap">AAP 2022</span>
+<ul style="margin-top:8px">
+<li>IG ≥ 38 semanas</li>
+<li>Idade ≥ 48 horas de vida</li>
+<li>Sem fatores de risco de neurotoxicidade</li>
+<li>Sem episódio prévio de fototerapia</li>
+<li>TSB ≤ 1 mg/dL acima do limiar de fototerapia</li>
+<li>Capacidade de monitoramento domiciliar adequada</li>
+<li>Acesso garantido ao seguimento em 24h</li>
+</ul>`
+  },
+  {
+    title: '8. Descontinuação da fototerapia',
+    body: `<p><span class="badge badge-aap">AAP 2022</span> <strong>KAS 15 (≥ 35 sem):</strong></p>
+<ul>
+<li>TSB caiu ≥ 2 mg/dL abaixo do limiar da hora de início da fototerapia</li>
+<li>≥ 38 sem: suspender se TSB ≤ 11,5 mg/dL (até 5º dia) ou ≤ 14 mg/dL (após 5º dia)</li>
+<li>35–37 sem: suspender se TSB ≤ 9,5 mg/dL (até 5º dia)</li>
+</ul>
+<p style="margin-top:8px"><span class="badge badge-sbp">SBP 2021</span> <strong>(&lt; 35 sem):</strong></p>
+<ul>
+<li>BT cair 2 mg/dL abaixo do limiar de indicação para a IG corrigida</li>
+</ul>`
+  },
+  {
+    title: '9. Seguimento pós-fototerapia (AAP 2022 KAS 16)',
+    body: `<span class="badge badge-aap">AAP 2022</span>
+<ol style="margin-top:8px">
+<li>Medir TSB 12–24h após descontinuação</li>
+<li>Se TSB sobe novamente ≥ limiar → reiniciar fototerapia</li>
+<li>Alta domiciliar: verificar TcB/TSB no retorno de 24h</li>
+<li>Orientar família sobre sinais de alerta (icterícia progressiva, sonolência excessiva, dificuldade para mamar)</li>
+</ol>`
+  },
+  {
+    title: '10. Razão bilirrubina/albumina (B/A) — ≥ 35 sem',
+    body: `<span class="badge badge-aap">AAP 2022</span>
+<table style="margin-top:8px"><thead><tr><th>Grupo</th><th>Limiar B/A para escalonamento</th></tr></thead><tbody>
+<tr><td>≥ 40 sem, sem fator de risco</td><td>≥ 8,0</td></tr>
+<tr><td>≥ 38 sem, com fator de risco</td><td>≥ 7,2</td></tr>
+<tr><td>35–37 sem, sem fator de risco</td><td>≥ 7,2</td></tr>
+<tr><td>35–37 sem, com fator de risco</td><td>≥ 6,8</td></tr>
+</tbody></table>`
+  },
+  {
+    title: '11. Parâmetros técnicos da fototerapia',
+    body: `<span class="badge badge-sbp">SBP 2021</span>
+<ul style="margin-top:8px">
+<li>Irradiância padrão: <strong>8–10 μW/cm²/nm</strong></li>
+<li>Irradiância intensiva: <strong>≥ 30 μW/cm²/nm</strong></li>
+<li>Pico de absorção da bilirrubina: <strong>460 nm</strong> (espectro azul-verde, 460–490 nm)</li>
+<li>Verificar irradiância com radiômetro <strong>antes de cada uso</strong> e ao menos 1x/dia</li>
+<li>Trocar lâmpadas se irradiância &lt; 8 μW/cm²/nm</li>
+<li>Maximizar superfície corporal exposta</li>
+<li>Usar fototerapia dupla face (berço + colchão) em casos graves</li>
+<li>TcB em pele exposta à fototerapia não é confiável</li>
+</ul>`
+  },
+  {
+    title: '12. Icterícia colestática — alertas',
+    body: `<ul style="margin-top:8px">
+<li><strong>Bilirrubina direta > 1 mg/dL é sempre patológico</strong></li>
+<li>Icterícia persistindo após 14 dias → investigar colestase obrigatoriamente</li>
+<li>BD > 20% do TSB → suspeitar colestase neonatal</li>
+<li>Causas: atresia de vias biliares, colestase intra-hepática familiar progressiva (PFIC), galactosemia, hipotireoidismo, infecções (TORCH), nutrição parenteral prolongada</li>
+<li>Encaminhamento urgente para gastroenterologista/hepatologista pediátrico se BD > 1 mg/dL</li>
+</ul>`
+  }
+];
+
+function buildGuide() {
+  const container = document.getElementById('guide-content');
+  container.innerHTML = guideItems.map((item, i) => `
+    <div class="guide-panel">
+      <div class="guide-header" onclick="toggleGuide(${i})">
+        <span>${item.title}</span>
+        <span class="arrow" id="arrow-${i}">▼</span>
+      </div>
+      <div class="guide-body" id="guide-body-${i}">${item.body}</div>
+    </div>
+  `).join('');
+}
+
+function toggleGuide(i) {
+  const body = document.getElementById(`guide-body-${i}`);
+  const arrow = document.getElementById(`arrow-${i}`);
+  const isOpen = body.classList.toggle('open');
+  arrow.style.transform = isOpen ? 'rotate(180deg)' : '';
+}
+
+// ============================================================
+// TABS
+// ============================================================
+function showTab(id) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(`tab-${id}`).classList.add('active');
+  event.target.classList.add('active');
+  if (id === 'tables') {
+    ['A','B','C','D','E'].forEach(k => renderTable(k));
+  }
+}
+
+// ============================================================
+// INIT
+// ============================================================
+buildGuide();
+// Pre-open first guide item
+document.getElementById('guide-body-0').classList.add('open');
+document.getElementById('arrow-0').style.transform = 'rotate(180deg)';
+</script>
+</body>
+</html>
